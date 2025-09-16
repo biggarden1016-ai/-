@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未来を育む、菌と育てるお米</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            padding-top: 64px; /* Adjust body padding for the fixed header */
+        }
+        .header-bg {
+            background-image: url('https://i.imgur.com/nrGPvko.png');
+            background-size: cover;
+            background-position: center;
+        }
+        .container {
+            max-width: 1024px;
+        }
+        .section-divider {
+            height: 2px;
+            background-color: #d1b490;
+            width: 80%;
+            margin: 4rem auto;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            display: block;
+            margin-top: 5px;
+            right: 0;
+            background: #d1b490;
+            transition: width 0.4s ease;
+            -webkit-transition: width 0.4s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+            background: #d1b490;
+        }
+        .hidden-fields {
+            display: none;
+        }
+        /* Styles for the new Story section */
+        .step-card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .step-card img {
+            border-radius: 0.75rem;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation Menu -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50 rounded-b-xl">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#our-rice-farming" class="nav-link text-gray-700 hover:text-[#d1b490] px-3 py-2 text-sm font-medium">私たちのお米づくり</a>
+                    <a href="#microbes" class="nav-link text-gray-700 hover:text-[#d1b490] px-3 py-2 text-sm font-medium">菌を活用した水稲栽培</a>
+                    <a href="#rice-story" class="nav-link text-gray-700 hover:text-[#d1b490] px-3 py-2 text-sm font-medium">お米のストーリー</a>
+                    <a href="#product-info" class="nav-link text-gray-700 hover:text-[#d1b490] px-3 py-2 text-sm font-medium">商品のご案内</a>
+                    <a href="#order-form" class="nav-link text-gray-700 hover:text-[#d1b490] px-3 py-2 text-sm font-medium">ご注文</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#our-rice-farming" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-[#d1b490]">私たちのお米づくり</a>
+                <a href="#microbes" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-[#d1b490]">菌を活用した水稲栽培</a>
+                <a href="#rice-story" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-[#d1b490]">お米のストーリー</a>
+                <a href="#product-info" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-[#d1b490]">商品のご案内</a>
+                <a href="#order-form" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-[#d1b490]">ご注文</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section (Hero) -->
+    <header class="header-bg relative h-[75vh] flex items-center justify-center text-center text-white p-4 rounded-b-3xl shadow-lg">
+        <div class="absolute inset-0 bg-black opacity-30 rounded-b-3xl"></div>
+        <div class="relative z-10 p-6 rounded-lg">
+            <h1 class="text-7xl sm:text-8xl md:text-9xl font-bold mb-4"> WARAJI </h1>
+            <p class="text-sm sm:text-base md:text-lg font-semibold leading-relaxed max-w-4xl mx-auto">
+                草鞋（わらじ）とお米――どちらも稲わらから生まれた、日本の「豊かな循環」の象徴です。昔からお米は人々の暮らしを支える糧となり、その後に残る稲わらは草鞋となって、家族の歩みを支えてきました。WARAJIは、その循環のこころを受け継ぎ、皆さまの食卓へお米を届けるとともに、暮らしを運び、次のいのちを育む足跡を刻んでいきたい。そんな願いを、この名前に込めています。
+            </p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 space-y-16">
+        
+        <!-- New Section for the AI Grandpa and Onigiri Story -->
+        <section class="my-12 text-center">
+            <a href="https://g.co/gemini/share/49596a781743" target="_blank" class="inline-block w-full md:w-auto px-6 py-3 bg-[#d1b490] text-white font-bold rounded-full shadow-lg hover:bg-[#a68c6a] transition-colors">
+                AIおじいちゃんとふしぎなお米づくり、おにぎりの旅
+            </a>
+        </section>
+
+        <!-- Greeting & Philosophy Section -->
+        <section id="our-rice-farming" class="text-center">
+            <div class="bg-white p-8 rounded-2xl shadow-md max-w-2xl mx-auto">
+                <p class="text-xl sm:text-2xl font-medium mb-4">このWEBサイトにお越し頂き、ありがとうございます</p>
+                <p class="text-md sm:text-lg leading-relaxed">「家族みんなで安心して食べられるお米を届けたい」、そんな想いでお米を大切に育てました。</p>
+                <p class="text-md sm:text-lg leading-relaxed mt-4">ふっくら炊きあがったごはんの、甘くてやさしい香りを、ぜひご家庭でお楽しみください。</p>
+            </div>
+            <div class="section-divider"></div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-8 text-[#d1b490]">私たちのお米づくり</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-md">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="text-center md:text-left">
+                        <h3 class="text-2xl sm:text-3xl font-semibold mb-4 text-[#7b5c3b]">長年の知恵が育む、AIおじいちゃん</h3>
+                        <p class="text-lg leading-relaxed mb-4">
+                            「AIおじいちゃん」とは、なんでも知っている長年の知恵と経験を持つベテラン農家さんです。
+                        </p>
+                        <p class="text-lg leading-relaxed mb-4">
+                            おじいちゃんは農薬や化学肥料をできるだけ使わない方法でお米を育てています。
+                            最近の気候変動で、お米にはカメムシに食べられた跡があったり、雑草の種が混じっていたりすることがあります。
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            しかし、これも自然の恵みをたっぷりと受けた、安心・安全な証拠だと考えています。見た目は少し不揃いかもしれませんが、毎日のごはんがもっと楽しくなる、甘みと旨みが詰まったお米です。
+                        </p>
+                    </div>
+                    <div class="flex flex-col items-center justify-center">
+                        <img src="https://i.imgur.com/ro0DQW7.png" alt="お米が育つ田んぼと自然のイメージ" class="rounded-2xl shadow-lg mb-4">
+                        <div class="flex space-x-4 mb-4">
+                            <img src="https://i.imgur.com/LqsA6au.jpeg" alt="お地蔵さんのイラスト" class="w-32 h-auto rounded-lg">
+                            <!-- ユーザーのリクエストにより、新しいお地蔵さんの画像を追加 -->
+                            <img src="https://i.imgur.com/S78dOCC.jpeg" alt="別の地蔵のイラスト" class="w-32 h-auto rounded-lg">
+                        </div>
+                        <p class="mt-2 text-sm text-gray-600">おじいさんに小さな幸せを運んでくれるお地蔵さんと、河童くん</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-divider"></div>
+
+            <!-- "Kinsai" Farming Introduction Section -->
+            <section id="microbes" class="text-center">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">「菌」を活用した水稲栽培</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    稲作において、土壌は単なる土ではありません。無数の微生物（菌）が住み、稲の根に栄養を届け、病気から守る大切な生命体です。私たちは、この目に見えない「菌の力」に着目しました。自然の力を借り、環境にも体にもやさしいお米づくりを目指しています。
+                </p>
+                <div class="mt-8">
+                    
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <!-- The Three Microbes Section -->
+            <section class="bg-white p-8 rounded-2xl shadow-lg">
+                <h3 class="text-3xl font-bold text-center text-green-700 mb-8">3つの菌がもたらす、おいしさと環境への恵み</h3>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <!-- 酵母菌 -->
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-full bg-green-100 mx-auto w-24 h-24 flex items-center justify-center">
+                            <span class="text-5xl">🍚</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800">1. 酵母菌の働き</h4>
+                        <p class="text-gray-600">
+                            土壌中の有機物を分解し、稲が吸収しやすい栄養分に変えます。稲がおいしく食事できるように手助けする、土の中の「小さな料理人」です。
+                        </p>
+                    </div>
+                    
+                    <!-- 乳酸菌 -->
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-full bg-green-100 mx-auto w-24 h-24 flex items-center justify-center">
+                            <span class="text-5xl">🌱</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800">2. 乳酸菌の働き</h4>
+                        <p class="text-gray-600">
+                            稲の根の周りで増えることで、病気の原因となる悪玉菌の繁殖を抑えます。稲の「天然の免疫力」を高める、心強い味方です。
+                        </p>
+                    </div>
+
+                    <!-- 光合成細菌 -->
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-full bg-green-100 mx-auto w-24 h-24 flex items-center justify-center">
+                            <span class="text-5xl">☀️</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800">3. 光合成細菌の働き</h4>
+                        <p class="text-gray-600">
+                            太陽の光を利用して、土壌中の有害物質を分解し、水質を浄化します。田んぼの「水質浄化フィルター」として、生態系を守ります。
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- New Section: Rice Journey Story -->
+        <section id="rice-story" class="my-12">
+            <header class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-2">「地元で育ち、地元で食べる」ストーリー</h2>
+                <p class="text-xl text-gray-600">〜浜松の田んぼから、あなたの食卓へ〜</p>
+            </header>
+            
+            <!-- Story Section Content -->
+            <div class="max-w-4xl mx-auto px-4">
+                <!-- Step 1: 田んぼでの成長 -->
+                <div class="step-card">
+                    <div class="md:flex md:items-center">
+                        <div class="md:w-1/2 md:pr-8 mb-4 md:mb-0">
+                        <img src="https://i.imgur.com/PgdnsWj.png" alt="稲穂が実る浜松の田んぼ" onerror="this.onerror=null;this.src='https://placehold.co/400x300/a3e635/1f2937?text=稲穂が実る浜松の田んぼ';">
+                        </div>
+                        <div class="md:w-1/2">
+                            <h3 class="text-2xl font-semibold text-gray-700 mb-4">1. 浜松の豊かな田んぼで育つ</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                浜松の温暖な気候と豊かな自然に育まれた田んぼ。太陽の光をたっぷり浴び、澄んだ水でじっくりと育つ稲穂は、一粒一粒に地元ならではの美味しさが詰まっています。生産者が丹精込めて育て上げた、愛情いっぱいの米作りが始まります。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: 収穫と出荷 -->
+                <div class="step-card">
+                    <div class="md:flex md:items-center flex-row-reverse">
+                        <div class="md:w-1/2 md:pl-8 mb-4 md:mb-0">
+                            <img src="https://i.imgur.com/u5PM0Ur.jpeg" alt="収穫するトラクターの様子" onerror="this.onerror=null;this.src='https://placehold.co/400x300/60a5fa/1f2937?text=収穫するトラクターの様子';">
+                        </div>
+                        <div class="md:w-1/2">
+                            <h3 class="text-2xl font-semibold text-gray-700 mb-4">2. 収穫から食卓へ、最短ルートで</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                黄金色に輝く稲穂を収穫した後は、新鮮なうちにすぐに出荷。通常の流通経路とは違い、地元で消費されるため、余計な時間をかけずに食卓へと届けられます。この「短さ」が、私たちが一番大切にしていることなのです。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: 安心と新鮮さ -->
+                <div class="step-card">
+                    <div class="md:flex md:items-center">
+                        <div class="md:w-1/2 md:pr-8 mb-4 md:mb-0">
+                            <img src="https://i.imgur.com/VRNcJtQ.png" alt="新鮮な野菜" onerror="this.onerror=null;this.src='https://placehold.co/400x300/fcd34d/1f2937?text=新鮮な野菜';">
+                        </div>
+                        <div class="md:w-1/2">
+                            <h3 class="text-2xl font-semibold text-gray-700 mb-4">3. 食卓に届く、安心と新鮮さ</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                流通距離が短いということは、それだけ生産者の顔が見え、どのような環境で育ったかが明確です。地産地消だからこそ、安心・安全な食をお届けできるのです。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conclusion: Key Message -->
+                <div class="step-card text-center bg-green-500 text-white">
+                    <h3 class="text-3xl font-bold mb-4">「浜松の恵みを、浜松で味わう」</h3>
+                    <p class="text-lg">
+                        私たちの「地産地消」は、ただ新鮮な食材を届けるだけではありません。<br>
+                        それは、故郷の自然と生産者への感謝を、毎日の食卓で感じること。<br>
+                        今日も、あなたに「いただきます」の感動をお届けします。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+        
+        <!-- Live Chat Button Section -->
+        <section id="contact-chat" class="my-12">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-8 text-[#d1b490]">ライブチャットでのお問い合わせ</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-md max-w-2xl mx-auto text-center">
+                <p class="text-lg leading-relaxed mb-6">
+                    ご質問やご相談は、ライブチャットにて承っております。以下のボタンからお気軽にお問い合わせください。
+                </p>
+                <!-- ライブチャットのリンクに「?lang=ja」を追加しました -->
+                <a href="https://tawk.to/chat/68c95d059cdd18192ac58720/1j5996ntf?lang=ja" target="_blank" class="inline-block w-full md:w-auto px-6 py-3 bg-[#d1b490] text-white font-bold rounded-full shadow-lg hover:bg-[#a68c6a] transition-colors">
+                    ライブチャットを開始
+                </a>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Product Information Section -->
+        <section id="product-info" class="my-12">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-8 text-[#d1b490]">商品のご案内</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-md">
+                <div class="flex flex-col md:flex-row items-center md:items-start md:space-x-8">
+                    <div class="mb-6 md:mb-0 md:w-1/3 flex justify-center">
+                        <img src="https://i.imgur.com/5SO029p.png" alt="お米の袋とプレゼント用の箱のイメージ" class="rounded-2xl shadow-lg">
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl sm:text-3xl font-semibold mb-4 text-[#7b5c3b]">地元のお米</h3>
+                        <p class="text-lg leading-relaxed mb-6">手間ひまかけて育てた、自慢のお米をお安く提供させて頂きます。ご家庭の食卓で、ご飯がつやつや、ふっくらと炊きあがり、噛むほどに優しい甘みが口に広がります。冷めてもおいしく、お弁当やおにぎりにも最適です。</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left table-auto border-collapse">
+                                <thead>
+                                    <tr>
+                                        <th class="py-2 px-4 bg-[#d1b490] text-white rounded-tl-xl font-bold">商品名</th>
+                                        <th class="py-2 px-4 bg-[#d1b490] text-white rounded-tr-xl font-bold">価格（税込み送料別）</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-gray-100 border-b border-gray-200">
+                                        <td class="py-3 px-4 rounded-bl-xl">地元のお米 10kg</td>
+                                        <td class="py-3 px-4 rounded-br-xl">7,000円</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="py-3 px-4 rounded-bl-xl">地元のお米 5kg</td>
+                                        <td class="py-3 px-4 rounded-br-xl">4,000円</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Discount Information -->
+                        <div class="mt-4 p-4 bg-yellow-100 rounded-lg">
+                            <p class="text-md text-yellow-800 font-semibold text-center">
+                                基本的にヤマト運輸で配送とさせて頂きます。浜松市中央区在住の方、もしくはお米を取りに来てくれる方は送料はかかりません。2回目以降は1000円割引きさせて頂きます。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Order Section with Google Form Link -->
+        <section id="order-form" class="my-12">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-8 text-[#d1b490]">ご注文・ご予約方法</h2>
+            <div class="bg-white p-8 rounded-2xl shadow-md max-w-2xl mx-auto text-center">
+                <p class="text-lg leading-relaxed mb-6">
+                    ご注文・ご予約は、以下のリンクからGoogleフォームにて承っております。
+                </p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdGUYawGTJLa0o28vSet8iZ8pp09StM214BlJ4T8cDbwcjNxQ/viewform" target="_blank" class="inline-block w-full md:w-auto px-6 py-3 bg-[#d1b490] text-white font-bold rounded-full shadow-lg hover:bg-[#a68c6a] transition-colors">
+                    ご注文・ご予約フォームはこちら
+                </a>
+                <p class="text-center mt-6 text-sm text-gray-500">
+                    または <a href="mailto:biggarden1016@gmail.com" class="text-[#7b5c3b] font-semibold hover:underline">biggarden1016@gmail.com</a> まで直接メールでお問い合わせください。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="container mx-auto text-center px-6">
+            <p>&copy; 2025 Your Company Name. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // Toggle mobile menu visibility
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const expanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
+                mobileMenuButton.setAttribute('aria-expanded', !expanded);
+            });
+        });
+    </script>
+</body>
+</html>
